@@ -1,0 +1,23 @@
+{
+  "name": "boldagent-playwright-e2e",
+  "version": "1.0.0",
+  "description": "Scalable, dynamic end-to-end Playwright UI test suite for BoldAgent",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "test:auth": "playwright test tests/auth.spec.ts",
+    "test:chat": "playwright test tests/chat.functional.spec.ts",
+    "test:edge": "playwright test tests/chat.edge.spec.ts",
+    "report": "playwright show-report",
+    "report:monocart": "npx monocart show-report monocart-report/index.html",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "monocart-reporter": "^2.15.2",
+    "typescript": "^5.7.0"
+  }
+}

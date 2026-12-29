@@ -1,0 +1,35 @@
+name: BoldAgent Playwright E2E
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  e2e-tests:
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps chromium
+      - name: Run Playwright tests
+        env:
+          BASE_URL: ${{ secrets.BASE_URL }}
+          WORKSPACE_ID: ${{ secrets.WORKSPACE_ID }}
+          BOLDAGENT_EMAIL: ${{ secrets.BOLDAGENT_EMAIL }}
+          BOLDAGENT_PASSWORD: ${{ secrets.BOLDAGENT_PASSWORD }}
+        run: npm test
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: monocart-report
+          path: monocart-report/
+          retention-days: 14
